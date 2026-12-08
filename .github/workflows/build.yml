@@ -3,7 +3,7 @@ name: Build Bao APK
 on:
   workflow_dispatch:
   push:
-    branches: [ principal ]
+    branches: [ main ]
 
 jobs:
   build:
