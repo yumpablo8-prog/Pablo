@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bao</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+*{box-sizing:border-box;font-family:sans-serif}
+body{margin:0;padding:16px;background:#0d1117;color:#fff}
+.c{max-width:440px;margin:auto;background:#161b22;border:1px solid #30363d;border-radius:16px;padding:18px}
+h1{margin:0 0 12px}
+#m{height:210px;border-radius:12px;margin-bottom:12px}
+label{display:block;font-size:13px;color:#8b949e;margin:8px 0 4px}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #30363d;background:#0d1117;color:#fff;font-size:15px}
+#e{margin:12px 0;padding:12px;border:1px solid #30363d;border-radius:10px}
+button{width:100%;padding:13px;border:0;border-radius:10px;background:#2f81f7;color:#fff;font-size:16px}
+#s{display:none;margin-top:14px;background:#0f291e;border:1px solid #1f6f43;border-radius:12px;padding:14px}
+#x{background:#21262d;margin-top:10px}
+</style></head><body><div class="c">
+<h1>Bao</h1><div id="m"></div>
+<label>Recogida</label><input id="p" placeholder="¿Dónde te recogemos?">
+<label>Destino</label><input id="d" placeholder="¿A dónde vas?">
+<label>Servicio</label><select id="v">
+<option value="2.50|4">Bao Normal</option>
+<option value="3.50|3">Bao Rápido</option>
+<option value="4.50|6">Bao XL</option></select>
+<div id="e"></div><button id="r">Solicitar Bao</button>
+<div id="s"><b id="t"></b><div id="i"></div><button id="x">Cancelar solicitud</button></div></div>
+<script>
+var $=function(i){return document.getElementById(i)};
+function u(){var a=$("v").value.split("|");$("e").innerHTML="Estimado: <b>$"+a[0]+"</b> · "+a[1]+" min";return a}
+$("v").onchange=u;u();
+$("r").onclick=function(){var a=u();$("s").style.display="block";$("t").textContent="Conectando con Bao...";$("i").innerHTML="Recogida: "+($("p").value||"Ubicación actual")+"<br>Destino: "+($("d").value||"Por definir")+"<br>Tarifa: $"+a[0]};
+$("x").onclick=function(){$("t").textContent="Solicitud cancelada";$("i").textContent=""};
+if(window.L){var y=15.0306,z=-91.1486,m=L.map("m").setView([y,z],15),k=null;
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(m);
+L.marker([y,z]).addTo(m);
+m.on("click",function(e){var l=e.latlng;if(k)k.setLatLng(l);else k=L.marker(l).addTo(m);
+if(!$("d").value)$("d").value=l.lat.toFixed(4)+", "+l.lng.toFixed(4)})}
+</script></body></html>
