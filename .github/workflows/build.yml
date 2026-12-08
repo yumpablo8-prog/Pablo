@@ -1,0 +1,45 @@
+name: Build Bao APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Node and Cordova
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install -g cordova
+
+      - name: Extract bao_apk.tar.gz
+        run: |
+          mkdir -p work
+          tar -xzf bao_apk.tar.gz -C work
+          cd work/bao_apk
+          if [ ! -d "platforms/android" ]; then
+            cordova platform add android
+          fi
+          cordova build android
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bao-apk
+          path: work/bao_apk/platforms/android/app/build/outputs/apk/**/*.apk
